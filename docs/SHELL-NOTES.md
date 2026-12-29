@@ -1,7 +1,6 @@
 # Bundled Linux environment: findings
 
-Reference notes from building the in-app Linux environment (Ubuntu up to v2.1, Debian from v2.2). Kept in-tree so the next session does
-not have to rediscover any of it.
+Reference notes from building Harness's in-app Linux environment. Kept in-tree so the next session does not have to rediscover any of it.
 
 ## Current Debian runtime
 
@@ -10,16 +9,6 @@ The APK includes Debian 13 for arm64, amd64 and experimental armhf. A first laun
 Sessions start in their guest project directory with a matching `PWD`, the `C.UTF-8` locale and a private runtime directory under `/run/user/0`. The resolver keeps applicable Android DNS servers, including IPv6. A refused hard link falls back to an independent copy. Avoid workflows that depend on shared inodes.
 
 For a smoke test in the guest, run `pwd`, `locale charmap`, `getent hosts deb.debian.org`, `apt-get update`, then `apt-get install hello && hello`. On a clean install also check the first-shell toolchain setup. A successful base package installation alone does not verify that step.
-
-## Historical Ubuntu investigation
-
-```
-TerminalView / TerminalSession   (com.termux.termux-app 0.118.3, from JitPack)
-  └── PRoot                       (Termux's build, invoked from nativeLibraryDir)
-        └── Ubuntu 24.04 LTS      (official ubuntu-base image, extracted into filesDir)
-```
-
-No Termux app, no root, no PRoot-distro. Everything below was verified on an API 34 emulator.
 
 ## Constraints, and the failure each one causes
 
@@ -218,7 +207,7 @@ it. Chat sessions get the MCP server in `session/new`; shell agents get a skill
 - A click moves keyboard focus into the page, as a person's tap would.
 
 
-## Debian 13 (v2.2) and the move from Ubuntu
+## Debian 13 runtime details
 
 - The bundled rootfs is the official `trixie-slim` tarball from debuerreotype/docker-debian-artifacts
   (`<commit>/trixie/slim/oci/blobs/rootfs.tar.gz`, already gzip), pinned by commit and SHA-256 in
@@ -228,10 +217,3 @@ it. Chat sessions get the MCP server in `session/new`; shell agents get a skill
   `/etc/group` with a hard link and insists on `nlink == 2`, which Android cannot give. The setup script
   therefore `dpkg-divert`s `groupadd`/`useradd` to hard-link-free scripts
   (`harness-groupadd.sh`, `harness-useradd.sh`, installed under `/usr/local/lib/harness/shadow-lite`).
-- `DistroMigration` (see its header comment) moves `/root`, `/opt`, `/home`, `/srv` and
-  `/usr/local/bin` from the old tree into a staged Debian tree by `rename`, swaps the trees, records
-  the apt packages from `history.log` for the setup script, and deletes Ubuntu. State is recoverable
-  from which of `rootfs`, `rootfs-staging` and `rootfs-ubuntu-old` exist (`resumeInterrupted`).
-- Tested on an x86_64 emulator: seeded Ubuntu install -> offer screen -> switch -> data kept,
-  `.cache` dropped, Ubuntu removed, `harness-setup` completes, npm / venv+pip / gcc / git https work;
-  also a simulated kill between "Ubuntu moved aside" and "Debian took over".

@@ -374,10 +374,6 @@
     <string name="terminal_controls">Terminal controls</string>
     <string name="acp_hide">Hide</string>
     <string name="acp_hide_confirm">Hide from Harness history? The agent keeps its copy.</string>
-    <string name="legacy_copy">Copy from Harness 2.3</string>
-    <string name="legacy_info">Open the folder picker menu. Choose Harness → projects, or one folder inside it. Only visible files are copied. Hidden files such as .git and .env, Linux packages, sessions and sign-ins stay in the old app. Keep it installed until you verify your copies.</string>
-    <string name="legacy_choose">Choose folder</string>
-    <string name="legacy_later">Later</string>
     <string name="linux_apps">Apps</string>
     <string name="close_shell">Close shell</string>
     <string name="delete_shell">Delete shell</string>

@@ -1,6 +1,6 @@
 # Staying compatible with Android: the target SDK question
 
-Status: research and a first experiment, not implemented. Written 2026-10-01 against Harness 2.3.
+Status: research and a first experiment, not implemented.
 
 ## Short answer
 
@@ -60,7 +60,7 @@ why it has a "system linker exec" mode, which starts a program through `/system/
 | --- | --- |
 | Device | Lenovo TB373FU (Idea Tab Pro), production build, release-keys |
 | Android | 16 (API 36), security patch 2026-09-05, SELinux **Enforcing**, 4 KB pages |
-| App under test | Harness 2.3 built unchanged except `targetSdk = 34`, installed under a different package name next to the real app (no data shared) |
+| App under test | Harness built unchanged except `targetSdk = 34`, installed under a different package name next to the real app (no data shared) |
 | Process domain | `u:r:untrusted_app:s0` (the current, restrictive domain, not the legacy one) |
 
 How: a throwaway build was installed beside the real app, its first-run setup was run in the app's own

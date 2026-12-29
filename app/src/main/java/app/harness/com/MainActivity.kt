@@ -354,37 +354,7 @@ internal fun HarnessRoot(viewModel: AppViewModel) {
     var showTour by androidx.compose.runtime.saveable.rememberSaveable {
         mutableStateOf(context is MainActivity && !tourPrefs.getBoolean("tour_seen", false))
     }
-    val hasLegacy = remember(context) {
-        context.packageManager.resolveContentProvider("app.harness.com.documents", 0)?.packageName == "app.harness.com"
-    }
-    var offerCopy by androidx.compose.runtime.saveable.rememberSaveable {
-        mutableStateOf(hasLegacy && context is MainActivity && !tourPrefs.getBoolean("legacy_offered", false))
-    }
-    val copyLegacy = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) viewModel.copyLegacyProjects(uri)
-    }
-    if (offerCopy && shell.state == ShellState.READY) {
-        fun closeOffer() {
-            offerCopy = false
-            tourPrefs.edit().putBoolean("legacy_offered", true).apply()
-        }
-        AlertDialog(
-            shape = androidx.compose.ui.graphics.RectangleShape,
-            onDismissRequest = { closeOffer() },
-            title = { Text(stringResource(R.string.legacy_copy)) },
-            text = { Text(stringResource(R.string.legacy_info)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    closeOffer()
-                    copyLegacy.launch(android.provider.DocumentsContract.buildDocumentUri(
-                        "app.harness.com.documents", "home/projects"))
-                }) { Text(stringResource(R.string.legacy_choose)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { closeOffer() }) { Text(stringResource(R.string.legacy_later)) }
-            },
-        )
-    } else if (showTour && job == null && shell.state == ShellState.READY) {
+    if (showTour && job == null && shell.state == ShellState.READY) {
         app.harness.com.ui.screens.SetupTour { create ->
             tourPrefs.edit().putBoolean("tour_seen", true).apply()
             showTour = false
@@ -497,7 +467,6 @@ internal fun HarnessRoot(viewModel: AppViewModel) {
 
                                 NavTab.SETTINGS -> SettingsScreen(
                                     onShowTour = { showTour = true },
-                                    onLegacyImport = if (hasLegacy) ({ offerCopy = true }) else null,
                                     shellState = shell.state,
                                     folderCount = data.folders.size,
                                     sessionCount = data.folders.sumOf { it.sessions.size },

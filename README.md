@@ -8,6 +8,16 @@ Harness puts a Debian 13 Linux environment inside an Android app, with a real te
 
 Harness is a rebranded fork of [TermFold](https://github.com/Bibarud/TermFold), licensed under Apache-2.0.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/phone.png" width="32%" alt="Harness tiled terminal on a phone">
+  <img src="docs/screenshots/terminal.png" width="65%" alt="Harness terminal workspace on a tablet">
+</p>
+<p align="center">
+  <img src="docs/screenshots/chat.png" width="85%" alt="Harness coding-agent chat with file preview">
+</p>
+
 ## Features
 
 - **Linux apps:** a bundled Debian 13 base with PRoot. Use the built-in package store, import `.deb` or AppImage files, or search Debian packages. Graphical apps run through X11, Openbox, fonts and Mesa.
