@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Harness mark: two pillars linked by a prompt arrow, forming an H. -->
+    <path android:pathData="M37,29 H39 Q43,29 43,33 V75 Q43,79 39,79 H37 Q33,79 33,75 V33 Q33,29 37,29 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="33" android:startY="29" android:endX="75" android:endY="79"
+                android:startColor="#FFA5F3FC" android:endColor="#FF0891B2" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M69,29 H71 Q75,29 75,33 V75 Q75,79 71,79 H69 Q65,79 65,75 V33 Q65,29 69,29 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="33" android:startY="29" android:endX="75" android:endY="79"
+                android:startColor="#FFA5F3FC" android:endColor="#FF0891B2" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M43,44.5 L66,54 L43,63.5 L43,56.5 L51.5,54 L43,51.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="43" android:startY="44.5" android:endX="66" android:endY="63.5"
+                android:startColor="#FFA5F3FC" android:endColor="#FF0891B2" />
+        </aapt:attr>
+    </path>
+</vector>

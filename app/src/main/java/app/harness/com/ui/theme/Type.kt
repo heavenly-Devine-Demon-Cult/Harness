@@ -1,0 +1,77 @@
+package app.harness.com.ui.theme
+
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import app.harness.com.R
+
+/** Outfit is a variable font, so each weight selects its own axis instance. */
+@OptIn(ExperimentalTextApi::class)
+private fun outfit(weight: Int) = Font(
+    resId = R.font.outfit,
+    weight = FontWeight(weight),
+    variationSettings = FontVariation.Settings(FontVariation.weight(weight)),
+)
+
+val Outfit = FontFamily(
+    outfit(400),
+    outfit(500),
+    outfit(600),
+    outfit(700),
+)
+
+val Mono = FontFamily(Font(R.font.jetbrains_mono, FontWeight.Normal))
+
+val HarnessTypography = Typography(
+    displaySmall = TextStyle(
+        fontFamily = Mono,
+        fontWeight = FontWeight.Medium,
+        fontSize = 32.sp,
+        lineHeight = 46.sp,
+        letterSpacing = (-0.9).sp,
+    ),
+    titleLarge = TextStyle(
+        fontFamily = Mono,
+        fontWeight = FontWeight.Medium,
+        fontSize = 23.sp,
+        lineHeight = 32.sp,
+        letterSpacing = (-0.4).sp,
+    ),
+    titleMedium = TextStyle(
+        fontFamily = Mono,
+        fontWeight = FontWeight.Medium,
+        fontSize = 17.sp,
+        lineHeight = 22.sp,
+        letterSpacing = (-0.1).sp,
+    ),
+    bodyMedium = TextStyle(
+        fontFamily = Mono,
+        fontWeight = FontWeight.Normal,
+        fontSize = 15.sp,
+        lineHeight = 21.sp,
+    ),
+    bodySmall = TextStyle(
+        fontFamily = Mono,
+        fontWeight = FontWeight.Normal,
+        fontSize = 13.sp,
+        lineHeight = 18.sp,
+    ),
+    labelLarge = TextStyle(
+        fontFamily = Mono,
+        fontWeight = FontWeight.Medium,
+        fontSize = 15.sp,
+        lineHeight = 20.sp,
+    ),
+    labelSmall = TextStyle(
+        fontFamily = Mono,
+        fontWeight = FontWeight.Medium,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
+        letterSpacing = 0.3.sp,
+    ),
+)

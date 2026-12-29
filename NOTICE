@@ -1,0 +1,9 @@
+Harness
+Copyright 2026 the Harness contributors
+
+Based on TermFold (https://github.com/Bibarud/TermFold), Copyright Bibarud,
+licensed under the Apache License, Version 2.0.
+
+This repository is a modified, rebranded fork. Changes from the original
+include the application name and package identifier, branding assets, and
+documentation. Subsequent changes may add or remove features.
