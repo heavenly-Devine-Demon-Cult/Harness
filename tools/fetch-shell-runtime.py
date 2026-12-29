@@ -33,8 +33,8 @@ TERMUX_POOL = "https://packages.termux.dev/apt/termux-main/pool/main"
 # Android's seccomp policy and the loader hand-off.
 PROOT_PKGS = {
     abi: {
-        "proot": f"{TERMUX_POOL}/p/proot/proot_5.1.107.105_{arch}.deb",
-        "talloc": f"{TERMUX_POOL}/libt/libtalloc/libtalloc_2.5.0_{arch}.deb",
+        "proot": f"{TERMUX_POOL}/p/proot/proot_5.1.107.106_{arch}.deb",
+        "talloc": f"{TERMUX_POOL}/libt/libtalloc/libtalloc_2.6.0_{arch}.deb",
         "shmem": f"{TERMUX_POOL}/liba/libandroid-shmem/libandroid-shmem_0.7_{arch}.deb",
     }
     for abi, arch in (("arm64-v8a", "aarch64"), ("x86_64", "x86_64"), ("armeabi-v7a", "arm"))
@@ -175,7 +175,7 @@ def stage_native():
         with open(bins, "wb") as f:
             f.write(deb_file(proot_deb, "bin/proot"))
         with open(os.path.join(dest, "libtalloc.so"), "wb") as f:
-            f.write(deb_file(talloc_deb, "lib/libtalloc.so.2.5.0"))
+            f.write(deb_file(talloc_deb, "lib/libtalloc.so.2.6.0"))
         with open(os.path.join(dest, "libandroid-shmem.so"), "wb") as f:
             f.write(deb_file(shmem_deb, "lib/libandroid-shmem.so"))
         # The loader is statically linked on purpose: it runs before any dynamic

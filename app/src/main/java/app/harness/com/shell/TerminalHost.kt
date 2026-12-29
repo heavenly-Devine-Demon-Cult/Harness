@@ -1,5 +1,6 @@
 package app.harness.com.shell
 
+import app.harness.com.acp.PastedImages
 import android.content.ClipboardManager
 import android.content.Context
 import android.util.Log
@@ -322,7 +323,7 @@ object TerminalHost : TerminalHostCallbacks {
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
         val item = clipboard?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0) ?: return false
         val uri = item.uri
-        if (uri != null && app.harness.com.acp.PastedImages.isImage(context, uri)) {
+        if (uri != null && PastedImages.isImage(context, uri)) {
             insertImage(context, uri)
             return true
         }
@@ -340,7 +341,7 @@ object TerminalHost : TerminalHostCallbacks {
         val target = session ?: return
         val app = context.applicationContext
         Thread {
-            val encoded = app.harness.com.acp.PastedImages.load(app, uri) ?: return@Thread
+            val encoded = PastedImages.load(app, uri) ?: return@Thread
             val dir = java.io.File(ShellPaths.rootfsDir(app), "tmp/harness")
             dir.mkdirs()
             val name = "image-${System.currentTimeMillis()}.${encoded.extension}"

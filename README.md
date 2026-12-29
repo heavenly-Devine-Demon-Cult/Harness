@@ -41,6 +41,21 @@ Tests: `./gradlew :app:testDebugUnitTest`.
 - `tools/` — runtime fetchers, icon generator, editor source, compatibility shim source and signing helpers
 - `fastlane/` — store metadata
 
+## Releases
+
+Releases are built and published by GitHub Actions when a version tag is pushed:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow checks that the tag matches `versionName` in `app/build.gradle.kts`, builds the signed release APK, appends its `SHA-256` checksum to the release notes, and attaches `Harness-release.apk` to the GitHub Release. Required repository secrets:
+
+- `KEYSTORE_BASE64` — base64 of `harness-release.jks` (PKCS12, alias `harness`)
+- `KEYSTORE_PASSWORD` — keystore/key password
+- `KEY_PASSWORD` — key password (falls back to `KEYSTORE_PASSWORD` if omitted)
+
 ## Package details
 
 - App name: **Harness**
