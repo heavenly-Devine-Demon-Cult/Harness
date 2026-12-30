@@ -6,6 +6,7 @@ import org.junit.Test
 import java.io.File
 import java.io.FileInputStream
 import java.nio.file.Files
+import java.nio.file.LinkOption
 
 /**
  * Exercises [TarExtractor] against the actual Debian image the app ships.
@@ -83,8 +84,10 @@ class TarExtractorTest {
             FileInputStream(archive).use { input -> TarExtractor.extract(input, destination) }
 
             val visible = destination.walkTopDown().toList()
-            val files = visible.count { it.isFile }
-            val dirs = visible.count { it.isDirectory }
+            // Do not follow symlinks: counting a link to a file as another file (or a link to a
+            // directory as another directory) double-counts the archive's entries.
+            val files = visible.count { Files.isRegularFile(it.toPath(), LinkOption.NOFOLLOW_LINKS) }
+            val dirs = visible.count { Files.isDirectory(it.toPath(), LinkOption.NOFOLLOW_LINKS) }
 
             if (isWindows) {
                 // 210 entries in this image have a colon in their name — dpkg's per-package index
