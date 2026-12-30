@@ -44,5 +44,10 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:testDebugUnitTest --no-daemon
 
+      - name: Show test failures
+        if: failure()
+        run: |
+          grep -R -A5 '<failure' app/build/test-results/testDebugUnitTest/*.xml || true
+
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug --no-daemon
