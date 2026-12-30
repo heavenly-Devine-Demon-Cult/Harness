@@ -83,11 +83,12 @@ class TarExtractorTest {
         try {
             FileInputStream(archive).use { input -> TarExtractor.extract(input, destination) }
 
-            val visible = destination.walkTopDown().toList()
-            // Do not follow symlinks: counting a link to a file as another file (or a link to a
-            // directory as another directory) double-counts the archive's entries.
-            val files = visible.count { Files.isRegularFile(it.toPath(), LinkOption.NOFOLLOW_LINKS) }
-            val dirs = visible.count { Files.isDirectory(it.toPath(), LinkOption.NOFOLLOW_LINKS) }
+            // Do not follow symlinks: walkTopDown follows directory links (including absolute
+            // ones pointing outside the destination), double-counting entries and wandering into
+            // host paths such as /run. Files.walk stays inside the extracted tree.
+            val visible = Files.walk(destination.toPath()).use { paths -> paths.toList() }
+            val files = visible.count { Files.isRegularFile(it, LinkOption.NOFOLLOW_LINKS) }
+            val dirs = visible.count { Files.isDirectory(it, LinkOption.NOFOLLOW_LINKS) }
 
             if (isWindows) {
                 // 210 entries in this image have a colon in their name — dpkg's per-package index
@@ -100,7 +101,7 @@ class TarExtractorTest {
             } else {
                 assertTrue("regular files: $files, expected $archiveFiles", files == archiveFiles)
                 assertTrue("directories: $dirs, expected $archiveDirs", dirs == archiveDirs)
-                val links = visible.count { Files.isSymbolicLink(it.toPath()) }
+                val links = visible.count { Files.isSymbolicLink(it) }
                 assertTrue(
                     "symlinks: $links, expected $archiveSymlinks",
                     links == archiveSymlinks,
