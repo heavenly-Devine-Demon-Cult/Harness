@@ -348,4 +348,13 @@
     <string name="delete_session">Excluir sessão</string>
     <string name="delete_session_body">Isso para a sessão e remove a entrada salva. Os arquivos do projeto continuam no disco.</string>
     <string name="close_shell_body">Fechar para os comandos em execução. Excluir também remove o shell salvo. Os arquivos do projeto continuam no disco.</string>
+    <string name="storage_title">Armazenamento</string>
+    <string name="storage_linux">Ambiente Linux</string>
+    <string name="storage_projects">Projetos</string>
+    <string name="storage_caches">Cache</string>
+    <string name="storage_total">Total usado</string>
+    <string name="storage_hint">Limpar o cache remove pacotes apt baixados e APKs de atualização em cache. Seus projetos e ferramentas instaladas permanecem intactos.</string>
+    <string name="storage_refresh">Atualizar</string>
+    <string name="storage_clear_caches">Limpar cache</string>
+    <string name="storage_cleared">Cache limpo (%1$s liberados).</string>
 </resources>

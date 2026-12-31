@@ -380,4 +380,13 @@
     <string name="delete_session">Delete session</string>
     <string name="delete_session_body">This stops the session and removes its saved entry. Project files stay on disk.</string>
     <string name="close_shell_body">Closing stops running commands. Deleting also removes the saved shell. Project files stay on disk.</string>
+    <string name="storage_title">Storage</string>
+    <string name="storage_linux">Linux environment</string>
+    <string name="storage_projects">Projects</string>
+    <string name="storage_caches">Caches</string>
+    <string name="storage_total">Total used</string>
+    <string name="storage_hint">Clearing caches removes downloaded apt packages and cached update APKs. Your projects and installed tools stay untouched.</string>
+    <string name="storage_refresh">Refresh</string>
+    <string name="storage_clear_caches">Clear caches</string>
+    <string name="storage_cleared">Cleared caches (%1$s freed).</string>
 </resources>

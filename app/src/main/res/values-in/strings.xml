@@ -348,4 +348,13 @@
     <string name="delete_session">Hapus sesi</string>
     <string name="delete_session_body">Ini menghentikan sesi dan menghapus entri tersimpannya. File proyek tetap ada di disk.</string>
     <string name="close_shell_body">Menutup akan menghentikan perintah yang berjalan. Menghapus juga menghilangkan shell tersimpan. File proyek tetap ada di disk.</string>
+    <string name="storage_title">Penyimpanan</string>
+    <string name="storage_linux">Lingkungan Linux</string>
+    <string name="storage_projects">Proyek</string>
+    <string name="storage_caches">Cache</string>
+    <string name="storage_total">Total digunakan</string>
+    <string name="storage_hint">Membersihkan cache menghapus paket apt yang diunduh dan APK pembaruan tersimpan. Proyek dan alat yang terpasang tetap aman.</string>
+    <string name="storage_refresh">Segarkan</string>
+    <string name="storage_clear_caches">Bersihkan cache</string>
+    <string name="storage_cleared">Cache dibersihkan (%1$s dibebaskan).</string>
 </resources>

@@ -348,4 +348,13 @@
     <string name="delete_session">सेशन हटाएँ</string>
     <string name="delete_session_body">इससे सेशन रुक जाता है और उसकी सेव्ड एंट्री हट जाती है। प्रोजेक्ट फ़ाइलें डिस्क पर बनी रहती हैं।</string>
     <string name="close_shell_body">बंद करने से चल रहे कमांड रुक जाते हैं। हटाने से सेव्ड शेल भी हट जाता है। प्रोजेक्ट फ़ाइलें डिस्क पर बनी रहती हैं।</string>
+    <string name="storage_title">स्टोरेज</string>
+    <string name="storage_linux">Linux एनवायरनमेंट</string>
+    <string name="storage_projects">प्रोजेक्ट्स</string>
+    <string name="storage_caches">कैश</string>
+    <string name="storage_total">कुल उपयोग</string>
+    <string name="storage_hint">कैश साफ़ करने से डाउनलोड किए गए apt पैकेज और अपडेट APK हट जाते हैं। आपके प्रोजेक्ट और इंस्टॉल किए गए टूल सुरक्षित रहते हैं।</string>
+    <string name="storage_refresh">रिफ्रेश करें</string>
+    <string name="storage_clear_caches">कैश साफ़ करें</string>
+    <string name="storage_cleared">कैश साफ़ हुआ (%1$s खाली हुआ)।</string>
 </resources>

@@ -348,4 +348,13 @@
     <string name="delete_session">删除会话</string>
     <string name="delete_session_body">这将停止该会话并移除其保存的记录。项目文件会保留在磁盘上。</string>
     <string name="close_shell_body">关闭会停止正在运行的命令。删除还会移除已保存的 Shell。项目文件会保留在磁盘上。</string>
+    <string name="storage_title">存储空间</string>
+    <string name="storage_linux">Linux 环境</string>
+    <string name="storage_projects">项目</string>
+    <string name="storage_caches">缓存</string>
+    <string name="storage_total">已用总计</string>
+    <string name="storage_hint">清理缓存会移除已下载的 apt 软件包和缓存的更新 APK。你的项目和已安装的工具不会受影响。</string>
+    <string name="storage_refresh">刷新</string>
+    <string name="storage_clear_caches">清理缓存</string>
+    <string name="storage_cleared">已清理缓存（释放 %1$s）。</string>
 </resources>

@@ -118,6 +118,10 @@ fun SettingsScreen(
             item { BackgroundCard() }
 
             item { Spacer(Modifier.height(20.dp)) }
+            item { GroupLabel(stringResource(R.string.storage_title)) }
+            item { StorageCard(refreshKey = shellState) }
+
+            item { Spacer(Modifier.height(20.dp)) }
             item { GroupLabel(stringResource(R.string.about_title)) }
 
             item {

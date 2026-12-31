@@ -385,6 +385,15 @@ T = {
     "delete_session": dict(hi="सेशन हटाएँ", es="Eliminar sesión", pt="Excluir sessão", id="Hapus sesi", zh="删除会话"),
     "delete_session_body": dict(hi="इससे सेशन रुक जाता है और उसकी सेव्ड एंट्री हट जाती है। प्रोजेक्ट फ़ाइलें डिस्क पर बनी रहती हैं।", es="Esto detiene la sesión y elimina su entrada guardada. Los archivos del proyecto siguen en el disco.", pt="Isso para a sessão e remove a entrada salva. Os arquivos do projeto continuam no disco.", id="Ini menghentikan sesi dan menghapus entri tersimpannya. File proyek tetap ada di disk.", zh="这将停止该会话并移除其保存的记录。项目文件会保留在磁盘上。"),
     "close_shell_body": dict(hi="बंद करने से चल रहे कमांड रुक जाते हैं। हटाने से सेव्ड शेल भी हट जाता है। प्रोजेक्ट फ़ाइलें डिस्क पर बनी रहती हैं।", es="Cerrar detiene los comandos en ejecución. Eliminar también borra el shell guardado. Los archivos del proyecto siguen en el disco.", pt="Fechar para os comandos em execução. Excluir também remove o shell salvo. Os arquivos do projeto continuam no disco.", id="Menutup akan menghentikan perintah yang berjalan. Menghapus juga menghilangkan shell tersimpan. File proyek tetap ada di disk.", zh="关闭会停止正在运行的命令。删除还会移除已保存的 Shell。项目文件会保留在磁盘上。"),
+    "storage_title": dict(hi="स्टोरेज", es="Almacenamiento", pt="Armazenamento", id="Penyimpanan", zh="存储空间"),
+    "storage_linux": dict(hi="Linux एनवायरनमेंट", es="Entorno Linux", pt="Ambiente Linux", id="Lingkungan Linux", zh="Linux 环境"),
+    "storage_projects": dict(hi="प्रोजेक्ट्स", es="Proyectos", pt="Projetos", id="Proyek", zh="项目"),
+    "storage_caches": dict(hi="कैश", es="Caché", pt="Cache", id="Cache", zh="缓存"),
+    "storage_total": dict(hi="कुल उपयोग", es="Total usado", pt="Total usado", id="Total digunakan", zh="已用总计"),
+    "storage_hint": dict(hi="कैश साफ़ करने से डाउनलोड किए गए apt पैकेज और अपडेट APK हट जाते हैं। आपके प्रोजेक्ट और इंस्टॉल किए गए टूल सुरक्षित रहते हैं।", es="Limpiar la caché elimina los paquetes apt descargados y los APK de actualización en caché. Tus proyectos y herramientas instaladas permanecen intactos.", pt="Limpar o cache remove pacotes apt baixados e APKs de atualização em cache. Seus projetos e ferramentas instaladas permanecem intactos.", id="Membersihkan cache menghapus paket apt yang diunduh dan APK pembaruan tersimpan. Proyek dan alat yang terpasang tetap aman.", zh="清理缓存会移除已下载的 apt 软件包和缓存的更新 APK。你的项目和已安装的工具不会受影响。"),
+    "storage_refresh": dict(hi="रिफ्रेश करें", es="Actualizar", pt="Atualizar", id="Segarkan", zh="刷新"),
+    "storage_clear_caches": dict(hi="कैश साफ़ करें", es="Limpiar caché", pt="Limpar cache", id="Bersihkan cache", zh="清理缓存"),
+    "storage_cleared": dict(hi="कैश साफ़ हुआ (%1$s खाली हुआ)।", es="Caché limpiada (%1$s liberados).", pt="Cache limpo (%1$s liberados).", id="Cache dibersihkan (%1$s dibebaskan).", zh="已清理缓存（释放 %1$s）。"),
 }
 
 PLURALS = {
