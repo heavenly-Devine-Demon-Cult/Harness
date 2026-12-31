@@ -33,7 +33,7 @@ TERMUX_POOL = "https://packages.termux.dev/apt/termux-main/pool/main"
 # Android's seccomp policy and the loader hand-off.
 PROOT_PKGS = {
     abi: {
-        "proot": f"{TERMUX_POOL}/p/proot/proot_5.1.107.106_{arch}.deb",
+        "proot": f"{TERMUX_POOL}/p/proot/proot_5.1.107.107_{arch}.deb",
         "talloc": f"{TERMUX_POOL}/libt/libtalloc/libtalloc_2.6.0_{arch}.deb",
         "shmem": f"{TERMUX_POOL}/liba/libandroid-shmem/libandroid-shmem_0.7_{arch}.deb",
     }
