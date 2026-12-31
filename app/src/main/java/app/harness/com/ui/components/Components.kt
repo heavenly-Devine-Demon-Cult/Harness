@@ -269,14 +269,13 @@ fun RowSpacer() {
 }
 
 
-/** The Harness logo mark (the folded prompt), used wherever the app shows its own brand. */
+/** The Harness logo mark, used wherever the app shows its own brand. */
 @Composable
 fun BrandMark(size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier, alpha: Float = 1f) {
     Image(
-        painter = androidx.compose.ui.res.painterResource(app.harness.com.R.drawable.launcher_prompt),
+        painter = androidx.compose.ui.res.painterResource(app.harness.com.R.drawable.brand_mark),
         contentDescription = null,
         alpha = alpha,
-        // The adaptive vector has a 47-unit mark inside its 108-unit launcher canvas.
-        modifier = modifier.size(size).wrapContentSize(unbounded = true).requiredSize(size * 2.1f),
+        modifier = modifier.size(size),
     )
 }

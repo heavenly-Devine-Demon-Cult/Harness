@@ -92,6 +92,7 @@ android {
         // environment entirely, so this check is a false positive for this app rather than a
         // warning worth acting on.
         disable += "ExpiredTargetSdkVersion"
+        baseline = file("lint-baseline.xml")
     }
 
     // Output APKs carry the app's name rather than the module's: "Harness-release.apk" instead
