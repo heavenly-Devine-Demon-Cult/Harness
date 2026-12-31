@@ -208,6 +208,7 @@ object UpdateManager {
         if (!url.startsWith(DOWNLOAD_PREFIX)) throw IOException("The release points outside this project; not downloading.")
         val body = root.optString("body", "")
         val sha = Regex("""SHA-256\s+([0-9a-fA-F]{64})""").find(body)?.groupValues?.get(1)?.lowercase()
+            ?: throw IOException("The release is missing a SHA-256 checksum; refusing to update.")
         return Release(
             version = tag.removePrefix("v"),
             name = root.optString("name", tag),
@@ -247,9 +248,10 @@ object UpdateManager {
 
     /** The APK for [release] if an earlier download finished and still checks out. */
     private fun downloaded(context: Context, release: Release): File? {
+        val expectedSha = release.sha256 ?: return null
         val file = apkFile(context, release)
         if (!file.isFile) return null
-        if (release.sha256 != null && sha256(file) != release.sha256) {
+        if (sha256(file) != expectedSha) {
             file.delete()
             return null
         }
@@ -259,6 +261,7 @@ object UpdateManager {
     private fun fetchApk(context: Context, release: Release, onProgress: (Float) -> Unit): File {
         downloaded(context, release)?.let { return it }
         if (!release.url.startsWith(DOWNLOAD_PREFIX)) throw IOException("Refusing to download from outside this project.")
+        val expectedSha = release.sha256 ?: throw IOException("The release is missing a SHA-256 checksum; refusing to download.")
         cleanUp(context)
         val target = apkFile(context, release)
         val part = File(target.parentFile, target.name + ".part")
@@ -297,7 +300,7 @@ object UpdateManager {
             connection.disconnect()
         }
 
-        if (release.sha256 != null && sha256(part) != release.sha256) {
+        if (sha256(part) != expectedSha) {
             part.delete()
             throw IOException("The download does not match the checksum in the release notes; discarded.")
         }
@@ -323,33 +326,67 @@ object UpdateManager {
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
-    /** False only when the APK is positively signed by somebody else; unknown counts as fine. */
+    /** True only when the downloaded APK's signing certificates match the installed app; fails closed. */
     @Suppress("DEPRECATION")
     private fun signedByUs(context: Context, apk: File): Boolean = runCatching {
         val pm = context.packageManager
-        val theirs = pm.getPackageArchiveInfo(apk.absolutePath, PackageManager.GET_SIGNATURES)?.signatures
-        val ours = pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNATURES).signatures
-        if (theirs == null || theirs.isEmpty() || ours == null) true
-        else theirs.map { it.toByteArray().toList() }.toSet() == ours.map { it.toByteArray().toList() }.toSet()
-    }.getOrDefault(true)
+        val theirs: Set<List<Byte>>?
+        val ours: Set<List<Byte>>?
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val archiveInfo = pm.getPackageArchiveInfo(apk.absolutePath, PackageManager.GET_SIGNING_CERTIFICATES)?.signingInfo
+            val installedInfo = pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo
+            theirs = archiveInfo?.apkContentsSigners?.map { it.toByteArray().toList() }?.toSet()
+            ours = installedInfo?.apkContentsSigners?.map { it.toByteArray().toList() }?.toSet()
+        } else {
+            theirs = pm.getPackageArchiveInfo(apk.absolutePath, PackageManager.GET_SIGNATURES)
+                ?.signatures?.map { it.toByteArray().toList() }?.toSet()
+            ours = pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNATURES)
+                .signatures?.map { it.toByteArray().toList() }?.toSet()
+        }
+        !theirs.isNullOrEmpty() && !ours.isNullOrEmpty() && theirs == ours
+    }.getOrDefault(false)
 
     /** Removes APKs of versions that are not newer than the installed one, and unfinished downloads. */
     private fun cleanUp(context: Context) {
         updatesDir(context).listFiles()?.forEach { file ->
-            val version = file.name.removePrefix("Harness-").removeSuffix(".apk").removeSuffix(".apk.part")
+            val version = file.name.removePrefix("Harness-").removeSuffix(".apk.part").removeSuffix(".apk")
             if (file.name.endsWith(".part") || !isNewer(version, BuildConfig.VERSION_NAME)) file.delete()
         }
     }
 
-    /** True when [candidate] is a higher dotted version than [current]. */
+    /** True when [candidate] is a higher version than [current], treating prereleases as lower than stable. */
     internal fun isNewer(candidate: String, current: String): Boolean {
-        fun parts(v: String) = v.trim().removePrefix("v").split('.', '-').map { it.takeWhile(Char::isDigit).toIntOrNull() ?: 0 }
-        val a = parts(candidate)
-        val b = parts(current)
-        for (i in 0 until maxOf(a.size, b.size)) {
-            val x = a.getOrElse(i) { 0 }
-            val y = b.getOrElse(i) { 0 }
+        fun parse(raw: String): Pair<List<Int>, List<String>> {
+            val clean = raw.trim().removePrefix("v").substringBefore('+')
+            val corePart = clean.substringBefore('-')
+            val prePart = if ('-' in clean) clean.substringAfter('-') else ""
+            val core = corePart.split('.').map { it.takeWhile(Char::isDigit).toIntOrNull() ?: 0 }
+            val pre = if (prePart.isEmpty()) emptyList() else prePart.split('.').filter { it.isNotEmpty() }
+            return core to pre
+        }
+
+        val (coreA, preA) = parse(candidate)
+        val (coreB, preB) = parse(current)
+        for (i in 0 until maxOf(coreA.size, coreB.size)) {
+            val x = coreA.getOrElse(i) { 0 }
+            val y = coreB.getOrElse(i) { 0 }
             if (x != y) return x > y
+        }
+        if (preA.isEmpty() && preB.isEmpty()) return false
+        if (preA.isEmpty()) return true
+        if (preB.isEmpty()) return false
+        for (i in 0 until maxOf(preA.size, preB.size)) {
+            val a = preA.getOrNull(i) ?: return false
+            val b = preB.getOrNull(i) ?: return true
+            if (a == b) continue
+            val ai = a.toIntOrNull()
+            val bi = b.toIntOrNull()
+            return when {
+                ai != null && bi != null -> ai > bi
+                ai != null -> false
+                bi != null -> true
+                else -> a > b
+            }
         }
         return false
     }

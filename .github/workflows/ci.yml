@@ -39,6 +39,9 @@ jobs:
           python3 tools/fetch-shell-runtime.py
           python3 tools/fetch-ca-bundle.py
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Run unit tests
         run: |
           chmod +x gradlew
@@ -49,5 +52,11 @@ jobs:
         run: |
           grep -R -A5 '<failure' app/build/test-results/testDebugUnitTest/*.xml || true
 
+      - name: Run Android Lint
+        run: ./gradlew :app:lintDebug --no-daemon
+
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug --no-daemon
+
+      - name: Verify release build (R8/ProGuard)
+        run: ./gradlew :app:assembleRelease --no-daemon

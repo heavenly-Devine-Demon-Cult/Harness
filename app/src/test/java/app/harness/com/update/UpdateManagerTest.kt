@@ -20,4 +20,17 @@ class UpdateManagerTest {
         assertFalse(UpdateManager.isNewer("2.2", "2.2.0"))
         assertFalse(UpdateManager.isNewer("2.1.9", "2.2.0"))
     }
+
+    @Test
+    fun `prereleases are lower than matching stable versions`() {
+        assertFalse(UpdateManager.isNewer("1.0.0-2", "1.0.0"))
+        assertFalse(UpdateManager.isNewer("1.0.0-rc.1", "1.0.0"))
+        assertTrue(UpdateManager.isNewer("1.0.0", "1.0.0-rc.1"))
+        assertTrue(UpdateManager.isNewer("1.0.0-rc.2", "1.0.0-rc.1"))
+        assertTrue(UpdateManager.isNewer("1.0.0-beta", "1.0.0-alpha"))
+        assertTrue(UpdateManager.isNewer("1.0.0-alpha.1", "1.0.0-alpha"))
+        assertFalse(UpdateManager.isNewer("1.0.0-alpha.1", "1.0.0-alpha.2"))
+        assertTrue(UpdateManager.isNewer("1.0.1-alpha", "1.0.0"))
+        assertFalse(UpdateManager.isNewer("1.0.0+build.2", "1.0.0+build.1"))
+    }
 }
